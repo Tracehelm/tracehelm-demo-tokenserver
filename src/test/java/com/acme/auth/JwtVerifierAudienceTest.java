@@ -6,25 +6,22 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/**
- * Regression test for INV-AUD-001 (case TH-COV-2026-0001).
- * {@code rejectsWrongAudience} fails before the fix and passes after it.
- */
-class AudienceValidationTest {
+/** 5.4.x regression test for INV-AUD-001 against the renamed {@link JwtVerifier} guard. */
+class JwtVerifierAudienceTest {
 
     private static final String AUD = "api://acme-tokenserver";
 
     @Test
     void rejectsWrongAudience() {
-        TokenValidator validator = new TokenValidator(AUD);
+        JwtVerifier verifier = new JwtVerifier(AUD);
         Token wrongAudience = new Token("alice", List.of("api://other-service"));
-        assertThrows(InvalidTokenException.class, () -> validator.validateAudience(wrongAudience));
+        assertThrows(InvalidTokenException.class, () -> verifier.checkClaims(wrongAudience));
     }
 
     @Test
     void acceptsMatchingAudience() {
-        TokenValidator validator = new TokenValidator(AUD);
+        JwtVerifier verifier = new JwtVerifier(AUD);
         Token ok = new Token("alice", List.of(AUD));
-        assertEquals("alice", validator.validateAudience(ok));
+        assertEquals("alice", verifier.checkClaims(ok));
     }
 }
