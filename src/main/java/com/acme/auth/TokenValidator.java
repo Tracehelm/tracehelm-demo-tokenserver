@@ -1,11 +1,11 @@
 package com.acme.auth;
 
 /**
- * VULNERABLE state for case TH-COV-2026-0001 (pre-fix; used by release lines 4.9.x and 3.x).
+ * Validates an incoming token before authorization runs.
  *
- * <p>Security invariant INV-AUD-001 is NOT enforced: the audience claim is never checked,
- * so a token minted for a different audience is accepted. This is the seeded weakness the
- * demo exists to detect. Do not deploy.
+ * <p>FIXED state for case TH-COV-2026-0001: this enforces security invariant
+ * INV-AUD-001 — a token is rejected when its {@code aud} claim does not include
+ * the configured audience, before any principal is constructed.
  */
 public final class TokenValidator {
 
@@ -15,12 +15,19 @@ public final class TokenValidator {
         this.configuredAudience = configuredAudience;
     }
 
+    /**
+     * @return the authenticated subject when the token is acceptable.
+     * @throws InvalidTokenException when the token is missing or its audience does
+     *                               not include the configured audience.
+     */
     public String validateAudience(Token token) {
         if (token == null) {
             throw new InvalidTokenException("missing token");
         }
-        // BUG (TH-COV-2026-0001): the audience is not validated; any audience is accepted.
-        // INV-AUD-001 is violated here.
+        // INV-AUD-001: reject tokens whose audience does not include the configured audience.
+        if (!token.audience().contains(configuredAudience)) {
+            throw new InvalidTokenException("audience mismatch");
+        }
         return token.subject();
     }
 }
