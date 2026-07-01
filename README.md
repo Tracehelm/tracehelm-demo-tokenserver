@@ -68,3 +68,5 @@ no legal determination.
 
 See [`SECURITY.md`](SECURITY.md). Please do **not** post real, unfixed, or embargoed vulnerabilities, or
 any real source or credentials, in public issues — this is a synthetic teaching repository.
+
+<!-- coverage webhook trigger test 2026-07-01T18:09:34Z — safe to remove -->
