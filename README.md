@@ -68,3 +68,5 @@ no legal determination.
 
 See [`SECURITY.md`](SECURITY.md). Please do **not** post real, unfixed, or embargoed vulnerabilities, or
 any real source or credentials, in public issues — this is a synthetic teaching repository.
+
+<!-- coverage Check Run trigger 2026-07-01T18:31:53Z — safe to remove -->
