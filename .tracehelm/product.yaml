@@ -1,0 +1,67 @@
+# Product manifest for the demo fixture `tracehelm-demo-tokenserver`.
+# Fictional product; no real customer. Validated by schemas/product-manifest.schema.json.
+schemaVersion: tracehelm-coverage.product-manifest/v1
+product:
+  id: acme-tokenserver
+  name: Acme Token Server
+  repositories:
+    - acme/tokenserver
+  variants:
+    - id: oem
+      name: OEM build
+      notes: Customer-specific build derived from the 5.4 line.
+  releaseLines:
+    - id: "6.x"
+      name: "6.x (current)"
+      branch: "6.x"
+      tagPattern: "v6.*"
+      supportWindow:
+        start: "2025-02-01"
+        tier: "current"
+      buildCommand: ["./mvnw", "-o", "-DskipTests", "package"]
+      testCommand: ["./mvnw", "-o", "-Dtest=AudienceValidationTest", "test"]
+    - id: "5.4.x"
+      name: "5.4.x (LTS)"
+      branch: "5.4.x"
+      tagPattern: "v5.4.*"
+      supportWindow:
+        start: "2023-06-01"
+        end: "2027-06-01"
+        tier: "LTS"
+      buildCommand: ["./mvnw", "-o", "-DskipTests", "package"]
+      testCommand: ["./mvnw", "-o", "-Dtest=AudienceValidationTest", "test"]
+    - id: "4.9.x"
+      name: "4.9.x (maintenance)"
+      branch: "4.9.x"
+      tagPattern: "v4.9.*"
+      supportWindow:
+        start: "2022-03-01"
+        end: "2026-12-31"
+        tier: "maintenance"
+      buildCommand: ["./mvnw", "-o", "-DskipTests", "package"]
+      testCommand: ["./mvnw", "-o", "-Dtest=AudienceValidationTest", "test"]
+    - id: "4.4.x"
+      name: "4.4.x (maintenance)"
+      branch: "4.4.x"
+      tagPattern: "v4.4.*"
+      supportWindow:
+        start: "2021-01-01"
+        end: "2026-09-30"
+        tier: "maintenance"
+    - id: "3.x"
+      name: "3.x (end of support)"
+      branch: "3.x"
+      tagPattern: "v3.*"
+      supportWindow:
+        start: "2019-01-01"
+        end: "2025-12-31"
+        tier: "eol"
+    - id: "5.4-oem"
+      name: "5.4 OEM build"
+      branch: "5.4-oem"
+      tagPattern: "v5.4*-oem*"
+      notes: "Divergent OEM variant with an alternative mitigation; build not always reproducible."
+      supportWindow:
+        start: "2023-08-01"
+        end: "2027-06-01"
+        tier: "LTS"
